@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Superspeech Web
 
-## Getting Started
+Marketing site and help center for [Superspeech](https://superspeech.ai) — the voice-to-text platform for macOS.
 
-First, run the development server:
+## Stack
+
+- **Next.js** 16
+- **React** 19
+- **Tailwind CSS** v4
+- **TypeScript** 5
+- **Inter** (body), **Instrument Serif** (display), **JetBrains Mono** (data) — Google Fonts
+
+## Prerequisites
+
+- Node.js 22+ (see `.nvmrc`)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Development (port 7072)
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Production build
+npm run build
+npm start
 
-## Learn More
+# Lint
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+Listens on `http://localhost:7072`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — Landing page (Hero, How it works, Modes, Features, FAQ, CTA)
+- `/help` — Help center with sidebar navigation
 
-## Deploy on Vercel
+## Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+├── page.tsx          # Landing page
+├── layout.tsx        # Root layout, fonts, metadata
+├── globals.css       # Tailwind + design system tokens
+└── help/
+    └── page.tsx      # Help center with sidebar nav
+components/
+├── Hero.tsx          # Two-column hero with live demo card + typing animation
+├── HowItWorks.tsx    # Three-step guide with serif step numbers
+├── Modes.tsx         # Flash / Smart / Precise cards with animated bar fills
+├── Features.tsx      # 3-column feature grid with icon tiles
+├── FAQ.tsx           # Accordion with rotating plus icons
+├── FinalCTA.tsx      # Final download call-to-action
+├── Navbar.tsx        # Sticky frosted-glass navbar with wordmark
+└── Footer.tsx        # Brand + copyright + links
+public/
+├── logo.svg          # Superspeech logo
+├── favicon.ico
+└── apple-touch-icon.png
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Design System
+
+Colors, typography, spacing, and motion are defined as CSS custom properties in `globals.css`, sourced from the shared design system (`design_handoff_superspeech/design-files/shared/tokens.css`).
+
+- **Accent**: Terracotta `oklch(0.58 0.14 40)`
+- **Background**: Warm paper `oklch(0.975 0.008 75)`
+- **Typography**: Instrument Serif italic for display headings, Inter for body, JetBrains Mono for data/kbd
+- **Mode colors**: Flash `#C89434`, Smart `#C5553D`, Precise `#4E3A5C`
+
+## Deployment
+
+Deploy to [Vercel](https://vercel.com) — zero config for Next.js:
+
+```bash
+vercel deploy
+```
