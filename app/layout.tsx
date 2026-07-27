@@ -18,15 +18,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Superspeech | Voice to text, anywhere.",
-  description: "Hold one key. Say what you mean. Watch your words land in any app. No commands. No retraining. Faster than your fingers.",
-  openGraph: {
-    title: "Superspeech | Voice to text, anywhere.",
-    description: "Hold one key. Say what you mean. Watch your words land in any app.",
-    url: "https://superspeech.ai",
-    siteName: "Superspeech",
+  title: {
+    default: "superspeech: Voice to Text Dictation for Mac",
+    template: "%s | superspeech",
   },
-  twitter: { card: "summary_large_image" },
+  description:
+    "superspeech is voice to text for Mac. Hold the fn key, speak, and text appears in any app. Three speed modes, free to start.",
+  metadataBase: new URL("https://superspeech.ai"),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "superspeech: Voice to Text Dictation for Mac",
+    description:
+      "superspeech is voice to text for Mac. Hold the fn key, speak, and text appears in any app. Three speed modes, free to start.",
+    url: "https://superspeech.ai",
+    siteName: "superspeech",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "superspeech: Voice to Text Dictation for Mac",
+    description:
+      "superspeech is voice to text for Mac. Hold the fn key, speak, and text appears in any app. Three speed modes, free to start.",
+  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -36,16 +51,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap"
-        />
-      </head>
-      <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <body
+        style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
+      >
         <Navbar />
         <main style={{ flex: 1 }}>{children}</main>
         <Footer />

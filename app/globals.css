@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
 }
 
@@ -23,7 +23,7 @@
   --ss-mode-flash-dot: #C89434;
   --ss-mode-smart-dot: #C5553D;
   --ss-mode-precise-dot: #4E3A5C;
-  --display-font: 'Instrument Serif', Georgia, serif;
+  --display-font: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ui-font: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: var(--font-jbmono), 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
   --gutter: 32px;
@@ -73,11 +73,7 @@ kbd {
 .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); font-weight: 500; }
 .lede { font-size: 17px; line-height: 1.6; color: var(--text-muted); max-width: 540px; }
 
-.wm { display: inline-flex; align-items: baseline; color: var(--text); }
-.wm-super { font-family: var(--display-font); font-style: italic; font-weight: 400; letter-spacing: -0.4px; }
-.wm-speech { font-family: var(--ui-font); font-style: normal; font-weight: 500; letter-spacing: -0.2px; margin-left: 1px; }
-.wm-22 .wm-super { font-size: 24px; }
-.wm-22 .wm-speech { font-size: 19px; transform: translateY(-1px); }
+.wm { display: inline-flex; align-items: baseline; color: var(--text); font-family: var(--display-font); font-weight: 700; letter-spacing: -0.5px; text-transform: lowercase; }
 
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;

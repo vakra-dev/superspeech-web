@@ -13,26 +13,22 @@ export default function FinalCTA() {
     }}>
       <div className="ss-container">
         <h2 style={{
-          fontFamily: "var(--display-font)", fontStyle: "italic", fontWeight: 400,
+          fontFamily: "var(--display-font)", fontWeight: 400,
           fontSize: "clamp(48px, 7vw, 88px)", lineHeight: 1, letterSpacing: -0.8,
           color: "var(--text)", margin: "0 0 18px",
-        }}>Ready to stop typing?</h2>
+        }}>Stop typing. Start talking.</h2>
         <p style={{ fontSize: 17, color: "var(--text-muted)", margin: "0 0 38px" }}>
-          Download Superspeech and start speaking.
+          Download superspeech and start speaking.
         </p>
-        <a className="btn-primary btn-large" href="#download">
+        <a className="btn-primary btn-large" href="/download">
           <AppleLogo />
-          Download for Mac
+          Download free for Mac
         </a>
         <div style={{
-          display: "flex", flexDirection: "column", gap: 6, alignItems: "center", marginTop: 24,
-          fontFamily: "var(--mono)", fontSize: 11.5, color: "var(--text-faint)", letterSpacing: 0.4,
+          marginTop: 24, fontFamily: "var(--mono)", fontSize: 11.5,
+          color: "var(--text-faint)", letterSpacing: 0.4,
         }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--success)" }} />
-            macOS 13+ required.
-          </span>
-          <span>iOS and Android coming soon.</span>
+          Free forever. macOS 13 or later. Apple Silicon and Intel.
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ function GettingStarted() {
       <section>
         <h2>Getting Started</h2>
         <h3>Download and install</h3>
-        <p>Download Superspeech from <a href="/">superspeech.ai</a> and drag it to your Applications folder.</p>
+        <p>Download superspeech from <a href="/">superspeech.ai</a> and drag it to your Applications folder.</p>
       </section>
       <section>
         <h3>Create your account</h3>
@@ -49,7 +49,7 @@ function Permissions() {
     <>
       <section>
         <h2>Permissions</h2>
-        <p>Superspeech needs three permissions to work:</p>
+        <p>superspeech needs three permissions to work:</p>
       </section>
       <section>
         <h3>Microphone</h3>
@@ -57,18 +57,18 @@ function Permissions() {
       </section>
       <section>
         <h3>Accessibility</h3>
-        <p>Required to paste text at your cursor in other apps. Go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and toggle Superspeech on.</p>
+        <p>Required to paste text at your cursor in other apps. Go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and toggle superspeech on.</p>
       </section>
       <section>
         <h3>Input Monitoring</h3>
-        <p>Required to detect the <kbd>fn</kbd> key globally. Go to <strong>System Settings &gt; Privacy &amp; Security &gt; Input Monitoring</strong> and toggle Superspeech on.</p>
+        <p>Required to detect the <kbd>fn</kbd> key globally. Go to <strong>System Settings &gt; Privacy &amp; Security &gt; Input Monitoring</strong> and toggle superspeech on.</p>
       </section>
       <section>
         <h3>Permission not working?</h3>
         <ol>
-          <li>Quit Superspeech completely (use the menu bar &gt; Quit)</li>
+          <li>Quit superspeech completely (use the menu bar &gt; Quit)</li>
           <li>Toggle the permission off and back on in System Settings</li>
-          <li>Relaunch Superspeech</li>
+          <li>Relaunch superspeech</li>
         </ol>
       </section>
     </>
@@ -83,7 +83,7 @@ function Troubleshooting() {
         <h3>The fn key isn&apos;t working</h3>
         <ul>
           <li>Check Accessibility and Input Monitoring permissions in System Settings</li>
-          <li>Make sure Superspeech is running (check the menu bar icon)</li>
+          <li>Make sure superspeech is running (check the menu bar icon)</li>
           <li>Try restarting the app</li>
         </ul>
       </section>
@@ -211,7 +211,7 @@ export default function HelpPage() {
       <style>{`
         article section + section { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border); }
         article h2 {
-          font-family: var(--display-font); font-style: italic; font-weight: 400;
+          font-family: var(--display-font); font-weight: 400;
           font-size: 30px; letter-spacing: -0.4px; line-height: 1.1;
           margin: 0 0 22px; color: var(--text);
         }

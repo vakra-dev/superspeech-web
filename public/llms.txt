@@ -1,0 +1,21 @@
+# SuperSpeech
+
+> Voice to text dictation software for Mac by SuperSpeech.
+
+## Product
+- Hold the fn key, speak naturally, text appears at your cursor in any Mac app
+- Three modes: Flash (174ms), Smart (366ms), Precise (778ms)
+- Features: voice templates, voice notes, transcription history
+- Free with 100 transcriptions/day, macOS 13+
+- Pro plan: $4/person/month ($3 annual) for unlimited
+
+## Privacy
+- Audio is processed and immediately discarded — never stored
+- Transcription text saved to your account (deletable anytime)
+
+## Links
+- Website: https://superspeech.ai
+- Download: https://superspeech.ai/download
+- Blog: https://superspeech.ai/blog
+- Pricing: https://superspeech.ai/pricing
+- Compare: https://superspeech.ai/compare

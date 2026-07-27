@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 
 const modes = [
-  { name: "Flash",   cls: "mode-flash",   latency: "Under 200ms", fill: 0.28,
-    desc: "Instant results for quick messages, search queries, and casual dictation. As fast as your thoughts." },
-  { name: "Smart",   cls: "mode-smart",   latency: "Under 400ms", fill: 0.55,
-    desc: "The everyday default. Balanced speed and accuracy for emails, docs, and everything in between." },
-  { name: "Precise", cls: "mode-precise", latency: "Under 800ms", fill: 1,
-    desc: "Maximum accuracy when every word matters. Client emails, legal notes, formal writing." },
+  { name: "Flash",   cls: "mode-flash",   latency: "174ms", fill: 0.28,
+    desc: "Quick messages, chat, search." },
+  { name: "Smart",   cls: "mode-smart",   latency: "366ms", fill: 0.55,
+    desc: "Email, docs, everyday writing." },
+  { name: "Precise", cls: "mode-precise", latency: "778ms", fill: 1,
+    desc: "Proper nouns, technical terms, formal text." },
 ];
 
 function ModeCard({ mode }: { mode: typeof modes[0] }) {
@@ -54,26 +54,23 @@ export default function Modes() {
     <section id="modes" style={{ padding: "120px 0" }}>
       <div className="ss-container">
         <div style={{ maxWidth: 720, margin: "0 auto 60px", textAlign: "center" }}>
-          <div className="eyebrow">Choose your speed</div>
           <h2 style={{
             margin: "12px 0 14px",
-            fontFamily: "var(--display-font)", fontWeight: 400, fontStyle: "italic",
+            fontFamily: "var(--display-font)", fontWeight: 400,
             fontSize: "clamp(36px, 4.5vw, 56px)", lineHeight: 1.05, letterSpacing: -0.6,
-          }}>Three modes for every moment</h2>
+          }}>Three modes for different work.</h2>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
           {modes.map(m => <ModeCard key={m.name} mode={m} />)}
         </div>
-      </div>
 
-      <style>{`
-        .mode-flash   { --mode-fg: var(--ss-mode-flash-dot); }
-        .mode-smart   { --mode-fg: var(--ss-mode-smart-dot); }
-        .mode-precise { --mode-fg: var(--ss-mode-precise-dot); }
-        .mode-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(60,30,15,0.10); }
-        .mode-card.in .bar-fill { transform: scaleX(var(--fill, 1)) !important; }
-      `}</style>
+        <p style={{
+          textAlign: "center", marginTop: 32,
+          fontSize: 14, color: "var(--text-muted)", fontFamily: "var(--mono)",
+          letterSpacing: 0.3,
+        }}>All three modes are included on the free plan.</p>
+      </div>
     </section>
   );
 }

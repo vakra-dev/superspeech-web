@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Apple logo
 const AppleLogo = () => (
   <svg style={{ width: 14, height: 14 }} viewBox="0 0 24 24">
     <path fill="#ffffff" d="M17.05 12.04c0-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.83 0-2.07-.92-3.41-.89-1.75.02-3.38 1.02-4.28 2.59-1.83 3.16-.46 7.83 1.31 10.4.86 1.26 1.89 2.67 3.24 2.62 1.31-.05 1.81-.85 3.39-.85 1.58 0 2.04.85 3.43.82 1.42-.02 2.31-1.27 3.17-2.54.99-1.45 1.40-2.86 1.43-2.94-.03-.01-2.74-1.06-2.79-4.20zm-2.6-7.71c.71-.85 1.18-2.05 1.05-3.24-1.02.04-2.24.68-2.97 1.53-.66.75-1.23 1.95-1.08 3.12 1.13.09 2.29-.57 3-1.41z"/>
   </svg>
 );
 
-// Live typing demo
 function DemoCard() {
   const [text, setText] = useState("");
   const idxRef = useRef(0);
@@ -53,7 +51,6 @@ function DemoCard() {
       border: "0.5px solid color-mix(in oklab, var(--text) 14%, transparent)",
       boxShadow: "0 30px 80px rgba(60,30,15,0.20), 0 10px 28px rgba(60,30,15,0.08), 0 1px 0 rgba(255,255,255,0.6) inset",
     }}>
-      {/* Title bar */}
       <div style={{
         height: 32, background: "var(--surface)", borderBottom: "1px solid var(--border)",
         display: "flex", alignItems: "center", padding: "0 12px", position: "relative",
@@ -69,7 +66,6 @@ function DemoCard() {
         }}>Untitled — Notes</div>
       </div>
 
-      {/* Body */}
       <div style={{ padding: "28px 32px 96px", minHeight: 360, background: "var(--bg)", position: "relative" }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
@@ -95,7 +91,6 @@ function DemoCard() {
           }} />
         </div>
 
-        {/* Listening pill */}
         <div style={{
           position: "absolute", left: "50%", bottom: 22, transform: "translateX(-50%)",
           display: "inline-flex", alignItems: "center", gap: 10,
@@ -134,7 +129,6 @@ export default function Hero() {
       position: "relative", overflow: "hidden", padding: "96px 0 28px",
       background: "radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in oklab, var(--accent-soft) 70%, transparent) 0%, transparent 60%), var(--bg)",
     }}>
-      {/* Dot pattern */}
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
         backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,0,0,0.15) 1px, transparent 0)",
@@ -149,10 +143,10 @@ export default function Hero() {
         display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 60, alignItems: "center",
       }}>
         <div>
-          <span className="eyebrow">Voice to text, anywhere.</span>
+          <span className="eyebrow">Voice to text for Mac.</span>
           <h1 style={{
             margin: "18px 0 22px",
-            fontFamily: "var(--display-font)", fontStyle: "italic", fontWeight: 400,
+            fontFamily: "var(--display-font)", fontWeight: 400,
             fontSize: "clamp(54px, 7.6vw, 96px)", lineHeight: 0.98, letterSpacing: -1.2,
             color: "var(--text)",
           }}>
@@ -160,28 +154,53 @@ export default function Hero() {
             <span style={{ color: "var(--accent)" }}>typing.</span>
           </h1>
           <p className="lede">
-            Hold one key. Say what you mean. Watch your words land in any app:
-            emails, Slack, code editors, Notion, the lot. No commands. No retraining.
-            Faster than your fingers.
+            Hold the fn key, speak, and your words appear wherever your cursor is. Slack, Gmail, VS Code, Notion, Terminal. No commands. No app to switch to. Three times faster than typing.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 30, alignItems: "center" }}>
-            <a id="download" className="btn-primary btn-large" href="#">
+            <a id="download" className="btn-primary btn-large" href="/download">
               <AppleLogo />
-              Download for Mac
+              Download free for Mac
             </a>
             <a className="btn-ghost" href="#how">See how it works</a>
-          </div>
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 12,
-            marginTop: 18, fontFamily: "var(--mono)", fontSize: 11.5,
-            color: "var(--text-faint)", letterSpacing: 0.4,
-          }}>
-            <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--success)" }} />
-            Now available for macOS. iOS and Android coming soon.
           </div>
         </div>
 
         <DemoCard />
+      </div>
+
+      <div className="ss-container" style={{ position: "relative", marginTop: 24 }}>
+        <div style={{
+          display: "flex", alignItems: "center", gap: 12,
+          fontFamily: "var(--mono)", fontSize: 11.5,
+          color: "var(--text-faint)", letterSpacing: 0.4,
+        }}>
+          <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--success)" }} />
+          Free forever. macOS 13 or later. Apple Silicon and Intel.
+        </div>
+      </div>
+
+      {/* Social proof strip */}
+      <div className="ss-container" style={{
+        marginTop: 48,
+        position: "relative",
+      }}>
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 24,
+          flexWrap: "wrap",
+          fontFamily: "var(--mono)",
+          fontSize: 11,
+          letterSpacing: 0.5,
+          color: "var(--text-faint)",
+          textTransform: "uppercase",
+        }}>
+          <span style={{ opacity: 0.6 }}>Works everywhere you already work:</span>
+          {["Slack", "Gmail", "VS Code", "Cursor", "Notion", "Google Docs", "iMessage", "Terminal"].map(app => (
+            <span key={app} style={{ opacity: 0.8 }}>{app}</span>
+          ))}
+        </div>
       </div>
     </section>
   );
