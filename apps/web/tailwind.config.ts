@@ -1,0 +1,14 @@
+import type { Config } from "tailwindcss";
+import sharedConfig from "@superspeech/tailwind-config";
+import typography from "@tailwindcss/typography";
+
+const config: Config = {
+  presets: [sharedConfig],
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  plugins: [typography],
+};
+
+export default config;

@@ -1,0 +1,258 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { title, description, publishDate, updatedDate, author, category, faq } =
+  post.data;
+
+const formattedDate = publishDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const updatedFormatted = updatedDate
+  ? updatedDate.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+  : null;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | SuperSpeech Blog</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`https://superspeech.ai/blog/${post.id}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content={`https://superspeech.ai/blog/${post.id}`}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: title,
+        description: description,
+        datePublished: publishDate.toISOString(),
+        dateModified: (updatedDate || publishDate).toISOString(),
+        author: { "@type": "Person", name: author },
+        publisher: { "@type": "Organization", name: "SuperSpeech" },
+        url: `https://superspeech.ai/blog/${post.id}`,
+      })}
+    />
+    {
+      faq && faq.length > 0 && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((f: { question: string; answer: string }) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          })}
+        />
+      )
+    }
+  </head>
+  <body>
+    <Navbar />
+    <main>
+      <article>
+        <header
+          style="padding: 96px 0 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in oklab, var(--accent-soft) 50%, transparent) 0%, transparent 60%), var(--bg);"
+        >
+          <div class="ss-container" style="max-width: 760px; margin: 0 auto;">
+            <div
+              style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;"
+            >
+              <span
+                style="font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); font-weight: 500; background: var(--accent-soft); padding: 4px 10px; border-radius: 6px;"
+              >
+                {category}
+              </span>
+              <span
+                style="font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); letter-spacing: 0.3px;"
+              >
+                {formattedDate}
+              </span>
+            </div>
+            <h1
+              style="font-family: var(--display-font); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.8px; color: var(--text); margin: 0 0 16px;"
+            >
+              {title}
+            </h1>
+            <p
+              style="font-size: 18px; line-height: 1.6; color: var(--text-muted); margin: 0;"
+            >
+              {description}
+            </p>
+          </div>
+        </header>
+
+        <div class="ss-container blog-content" style="max-width: 760px; margin: 0 auto; padding-top: 32px; padding-bottom: 80px;">
+          <slot />
+        </div>
+
+        {
+          faq && faq.length > 0 && (
+            <section style="padding: 60px 0; border-top: 1px solid var(--border);">
+              <div
+                class="ss-container"
+                style="max-width: 760px; margin: 0 auto;"
+              >
+                <h2 style="font-family: var(--display-font); font-weight: 400; font-size: clamp(24px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.4px; color: var(--text); margin: 0 0 32px;">
+                  Frequently asked questions.
+                </h2>
+                {faq.map((f: { question: string; answer: string }) => (
+                  <details style="border-bottom: 1px solid var(--border);">
+                    <summary style="list-style: none; cursor: pointer; padding: 16px 0; font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--text);">
+                      {f.question}
+                    </summary>
+                    <div style="padding: 0 0 16px; font-size: 14.5px; color: var(--text-muted); line-height: 1.65; max-width: 620px;">
+                      {f.answer}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section
+          style="padding: 80px 0; text-align: center; background: radial-gradient(ellipse 60% 70% at 50% 0%, color-mix(in oklab, var(--accent-soft) 80%, transparent) 0%, transparent 60%), var(--bg); border-top: 1px solid var(--border);"
+        >
+          <div class="ss-container">
+            <h2
+              style="font-family: var(--display-font); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.5px; color: var(--text); margin: 0 0 16px;"
+            >
+              Stop typing. Start talking.
+            </h2>
+            <p
+              style="font-size: 17px; color: var(--text-muted); margin: 0 0 32px;"
+            >
+              Download SuperSpeech and start speaking.
+            </p>
+            <a
+              href="/download"
+              style="display: inline-flex; align-items: center; gap: 8px; padding: 0 26px; height: 52px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 28%, transparent);"
+            >
+              Download free for Mac
+            </a>
+            <div
+              style="margin-top: 20px; font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); letter-spacing: 0.4px;"
+            >
+              Free forever. macOS 13 or later. Apple Silicon and Intel.
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+    <Footer />
+
+    <style is:global>
+      .blog-content h1 {
+        font-family: var(--display-font);
+       
+        font-weight: 400;
+        font-size: clamp(28px, 3.5vw, 40px);
+        line-height: 1.1;
+        letter-spacing: -0.4px;
+        color: var(--text);
+        margin: 48px 0 16px;
+      }
+      .blog-content h2 {
+        font-family: var(--display-font);
+       
+        font-weight: 400;
+        font-size: clamp(22px, 2.8vw, 32px);
+        line-height: 1.15;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        margin: 48px 0 16px;
+      }
+      .blog-content h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 32px 0 8px;
+      }
+      .blog-content p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text-muted);
+        margin: 0 0 16px;
+      }
+      .blog-content ul,
+      .blog-content ol {
+        padding-left: 22px;
+        margin: 0 0 16px;
+      }
+      .blog-content li {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text-muted);
+        margin: 6px 0;
+      }
+      .blog-content strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .blog-content a {
+        color: var(--accent);
+      }
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin: 24px 0;
+        overflow-x: auto;
+        display: block;
+      }
+      .blog-content th {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 2px solid var(--border-strong);
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .blog-content td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .blog-content hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 48px 0;
+      }
+      .blog-content em {
+       
+        color: var(--text-faint);
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+---
+const featuresLinks = [
+  { label: "How It Works", href: "/features/how-it-works" },
+  { label: "Three Modes", href: "/features/modes" },
+  { label: "Voice Templates", href: "/features/templates" },
+  { label: "Voice Notes", href: "/features/notes" },
+  { label: "Transcription History", href: "/features/history" },
+  { label: "Accessibility", href: "/features/accessibility" },
+];
+
+const useCasesLinks = [
+  { label: "For Developers", href: "/use-cases/developers" },
+  { label: "For Writers & Creators", href: "/use-cases/writers" },
+  { label: "For Professionals", href: "/use-cases/professionals" },
+  { label: "For Students", href: "/use-cases/students" },
+  { label: "For Accessibility", href: "/use-cases/accessibility" },
+  { label: "For Lawyers", href: "/use-cases/lawyers" },
+  { label: "For Content Marketers", href: "/use-cases/content-marketers" },
+];
+
+const compareLinks = [
+  { label: "vs Wispr Flow", href: "/compare/wispr-flow" },
+  { label: "vs Superwhisper", href: "/compare/superwhisper" },
+  { label: "vs Apple Dictation", href: "/compare/apple-dictation" },
+  { label: "All Comparisons →", href: "/compare" },
+];
+
+const dropdowns = [
+  { label: "Features", items: featuresLinks },
+  { label: "Use Cases", items: useCasesLinks },
+  { label: "Compare", items: compareLinks },
+];
+---
+
+<nav style="position: sticky; top: 0; z-index: 50; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);">
+  <div class="ss-container" style="display: flex; align-items: center; justify-content: space-between; height: 64px;">
+    <a href="/" style="display: inline-flex; align-items: center; gap: 9px; text-decoration: none;">
+      <img src="/blog/logo.svg" alt="SuperSpeech" width="28" height="28" style="border-radius: 7px;" />
+      <span style="font-family: var(--display-font); font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--text); text-transform: lowercase;">superspeech</span>
+    </a>
+
+    <div class="nav-desktop" style="display: flex; align-items: center; gap: 4px;">
+      {dropdowns.map(({ label, items }) => (
+        <div class="nav-dropdown" style="position: relative;">
+          <button style="display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); border-radius: 8px; background: none; border: none; cursor: pointer; font-family: inherit;">
+            {label}
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4" /></svg>
+          </button>
+          <div class="nav-dropdown-menu" style="position: absolute; top: 100%; left: 0; padding-top: 4px; opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 150ms, transform 150ms; z-index: 100;">
+            <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: 12px; padding: 8px 0; min-width: 200px; box-shadow: 0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);">
+              {items.map((item) => (
+                <a href={item.href} class="nav-dropdown-link" style="display: block; padding: 8px 16px; font-size: 13.5px; color: var(--text-muted); text-decoration: none; transition: background 100ms, color 100ms;">
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+      <a href="/blog" style="padding: 8px 14px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); border-radius: 8px; text-decoration: none;">Blog</a>
+      <a href="/pricing" style="padding: 8px 14px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); border-radius: 8px; text-decoration: none;">Pricing</a>
+      <a href="/download" style="display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; height: 40px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 28%, transparent); margin-left: 8px;">
+        <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24"><path fill="#ffffff" d="M17.05 12.04c0-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.83 0-2.07-.92-3.41-.89-1.75.02-3.38 1.02-4.28 2.59-1.83 3.16-.46 7.83 1.31 10.4.86 1.26 1.89 2.67 3.24 2.62 1.31-.05 1.81-.85 3.39-.85 1.58 0 2.04.85 3.43.82 1.42-.02 2.31-1.27 3.17-2.54.99-1.45 1.40-2.86 1.43-2.94-.03-.01-2.74-1.06-2.79-4.20zm-2.6-7.71c.71-.85 1.18-2.05 1.05-3.24-1.02.04-2.24.68-2.97 1.53-.66.75-1.23 1.95-1.08 3.12 1.13.09 2.29-.57 3-1.41z"/></svg>
+        Download Free for Mac
+      </a>
+    </div>
+
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" style="display: none; background: none; border: none; cursor: pointer; padding: 8px; color: var(--text);">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<style>
+  .nav-dropdown:hover .nav-dropdown-menu {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+  .nav-dropdown-link:hover {
+    background: var(--surface-sunk);
+    color: var(--text) !important;
+  }
+  @media (max-width: 900px) {
+    .nav-desktop { display: none !important; }
+    .nav-mobile-toggle { display: block !important; }
+  }
+</style>

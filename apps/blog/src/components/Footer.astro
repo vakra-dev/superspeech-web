@@ -1,0 +1,81 @@
+---
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "How It Works", href: "/features/how-it-works" },
+      { label: "Three Modes", href: "/features/modes" },
+      { label: "Voice Templates", href: "/features/templates" },
+      { label: "Voice Notes", href: "/features/notes" },
+      { label: "History", href: "/features/history" },
+      { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    title: "Use Cases",
+    links: [
+      { label: "For Developers", href: "/use-cases/developers" },
+      { label: "For Writers", href: "/use-cases/writers" },
+      { label: "For Professionals", href: "/use-cases/professionals" },
+      { label: "For Students", href: "/use-cases/students" },
+      { label: "For Accessibility", href: "/use-cases/accessibility" },
+      { label: "For Lawyers", href: "/use-cases/lawyers" },
+      { label: "For Content Marketers", href: "/use-cases/content-marketers" },
+    ],
+  },
+  {
+    title: "Compare",
+    links: [
+      { label: "vs Wispr Flow", href: "/compare/wispr-flow" },
+      { label: "vs Superwhisper", href: "/compare/superwhisper" },
+      { label: "vs Apple Dictation", href: "/compare/apple-dictation" },
+      { label: "All Comparisons", href: "/compare" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog", href: "/blog" },
+      { label: "Help Center", href: "/help" },
+      { label: "Contact", href: "mailto:support@superspeech.ai" },
+    ],
+  },
+];
+---
+
+<footer style="padding: 60px 0 32px; border-top: 1px solid var(--border); background: var(--bg);">
+  <div class="ss-container">
+    <div class="footer-columns" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 48px;">
+      {columns.map((col) => (
+        <div>
+          <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-faint); margin-bottom: 14px; font-family: var(--mono);">
+            {col.title}
+          </div>
+          {col.links.map((link) => (
+            <a href={link.href} style="display: block; padding: 5px 0; font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 100ms;">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div style="border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+      <a href="/" style="display: inline-flex; align-items: center; gap: 9px; text-decoration: none;">
+        <img src="/blog/logo.svg" alt="SuperSpeech" width="22" height="22" style="border-radius: 5px;" />
+        <span style="font-family: var(--display-font); font-weight: 700; font-size: 16px; letter-spacing: -0.5px; color: var(--text); text-transform: lowercase;">superspeech</span>
+      </a>
+      <span style="font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.4px;">
+        &copy; 2026 SuperSpeech
+      </span>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 768px) {
+      .footer-columns {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+  </style>
+</footer>
